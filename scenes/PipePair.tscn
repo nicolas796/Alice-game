@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://d4ihv4vx8vq8m"]
+
+[ext_resource type="Script" path="res://scripts/pipe_pair.gd" id="1_p0"]
+[ext_resource type="Script" path="res://scripts/score_zone.gd" id="2_s0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
+size = Vector2(100, 400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom"]
+size = Vector2(100, 400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_score"]
+size = Vector2(30, 180)
+
+[node name="PipePair" type="Node2D"]
+script = ExtResource("1_p0")
+
+[node name="TopPipe" type="StaticBody2D" parent="."]
+position = Vector2(0, -280)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopPipe"]
+shape = SubResource("RectangleShape2D_top")
+
+[node name="Polygon2D" type="Polygon2D" parent="TopPipe"]
+polygon = PackedVector2Array(-50, -200, 50, -200, 50, 200, -50, 200)
+color = Color(0.133, 0.72, 0.243, 1)
+
+[node name="BottomPipe" type="StaticBody2D" parent="."]
+position = Vector2(0, 280)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomPipe"]
+shape = SubResource("RectangleShape2D_bottom")
+
+[node name="Polygon2D" type="Polygon2D" parent="BottomPipe"]
+polygon = PackedVector2Array(-50, -200, 50, -200, 50, 200, -50, 200)
+color = Color(0.133, 0.72, 0.243, 1)
+
+[node name="ScoreZone" type="Area2D" parent="."]
+script = ExtResource("2_s0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreZone"]
+shape = SubResource("RectangleShape2D_score")
+
+[connection signal="area_entered" from="ScoreZone" to="ScoreZone" method="_on_area_entered"]
